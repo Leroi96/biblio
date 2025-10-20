@@ -1,0 +1,259 @@
+/* ==================== CSS GLOBAL - Bibliothèque ==================== */
+
+/* Couleurs */
+:root {
+    --noir: #000000;
+    --blanc: #ffffff;
+    --fond-blanc-transparent: rgba(255, 255, 255, 0.9);
+    --gris: #f4f4f4;
+}
+
+/* Réinitialisation */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fond global */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: url("portrait-d-une-personne-qui-possede-et-gere-sa-propre-entreprise.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: var(--noir);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =================== HEADER =================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--fond-blanc-transparent);
+    padding: 20px 5%;
+    border-bottom: 1px solid #ccc;
+    position: relative;
+    z-index: 10;
+}
+.logo {
+    height: 100px;
+    width: 90px;
+    display: flex;
+}
+
+li {
+    color: #000000;
+}
+/* Décor latéral (ligne noire à gauche) */
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 5px;
+    background-color: var(--noir);
+}
+
+
+/* Navigation à droite */
+nav {
+    gap: 20px;
+}
+
+nav a {
+    color: var(--noir);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+nav a:hover {
+    background-color: transparent;
+    border: 1px solid var(--noir);
+    color: var(--noir);
+}
+
+/* =================== ACCUEIL (page d'accueil) =================== */
+
+/* Conteneur central pour accueil */
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px 40px; /* Top padding = espace sous l'entête */
+    text-align: center;
+}
+
+/* Texte de bienvenue */
+.home-container h2 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: var(--blanc);
+}
+
+.home-container p {
+    font-size: 1.1em;
+    max-width: 600px;
+    margin-bottom: 40px;
+    color: #fffefe;
+}
+
+/* Barre de recherche centrée */
+.home-search {
+    background-color: var(--fond-blanc-transparent);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 600px;
+}
+
+.home-search form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.home-search input[type="text"] {
+    padding: 12px 15px;
+    width: 70%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* =================== BOUTONS =================== */
+button,
+.btn {
+    padding: 10px 20px;
+    background-color: var(--blanc);
+    color: var(--noir);
+    border: 2px solid var(--noir);
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+    text-decoration: none;
+}
+
+button:hover,
+.btn:hover {
+    background-color: transparent;
+    color: var(--blanc);
+    border: 2px solid var(--noir);
+}
+
+/* =================== CONTENU DES AUTRES PAGES =================== */
+.page-content {
+    background-color: var(--fond-blanc-transparent);
+    padding: 40px;
+    color: #ffffff;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* =================== TABLES =================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--blanc);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: var(--noir);
+    color: var(--blanc);
+}
+
+tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* =================== FORMULAIRES =================== */
+form {
+    background-color: var(--fond-blanc-transparent);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: auto;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+form textarea {
+    resize: vertical;
+}
+
+/* =================== FOOTER =================== */
+footer {
+    background-color: var(--fond-blanc-transparent);
+    text-align: center;
+    color: #000000;
+    padding: 15px;
+    font-size: 0.9em;
+    border-top: 1px solid #ccc;
+    margin-top: auto;
+}
+
+/* =================== RESPONSIVE =================== */
+@media screen and (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        margin-top: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home-search form {
+        flex-direction: column;
+    }
+
+    form, .page-content {
+        padding: 20px;
+    }
+}
+h1, h2, h3, .page-title, .card h3 {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--noir);
+}
